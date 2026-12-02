@@ -57,10 +57,8 @@ LipstickCompositorWindow::LipstickCompositorWindow(int windowId, const QString &
             this, &LipstickCompositorWindow::handleTouchCancel);
     connect(this, &LipstickCompositorWindow::touchEventsEnabledChanged,
             this, &LipstickCompositorWindow::handleTouchCancel);
-    connect(this, &QWaylandSurfaceItem::surfaceDestroyed, this, [this]() {
-        m_windowClosed = true;
-        tryRemove();
-    });
+    connect(this, &QWaylandSurfaceItem::surfaceDestroyed,
+            this, &LipstickCompositorWindow::handleSurfaceDestroyed);
 
     if (surface) {
         m_processId = surface->client()->processId();
@@ -88,6 +86,9 @@ LipstickCompositorWindow::~LipstickCompositorWindow()
                this, &LipstickCompositorWindow::handleTouchCancel);
     disconnect(this, &LipstickCompositorWindow::touchEventsEnabledChanged,
                this, &LipstickCompositorWindow::handleTouchCancel);
+
+    disconnect(this, &QWaylandSurfaceItem::surfaceDestroyed,
+               this, &LipstickCompositorWindow::handleSurfaceDestroyed);
 
     // We don't want tryRemove() posting an event anymore, we're dying anyway
     m_removePosted = true;
@@ -518,6 +519,12 @@ void LipstickCompositorWindow::handleTouchCancel()
     if (QWindow *w = window())
         w->removeEventFilter(this);
     m_interceptingTouch = false;
+}
+
+void LipstickCompositorWindow::handleSurfaceDestroyed()
+{
+    m_windowClosed = true;
+    tryRemove();
 }
 
 void LipstickCompositorWindow::terminateProcess(int killTimeout)

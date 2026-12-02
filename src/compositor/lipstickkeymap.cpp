@@ -14,7 +14,6 @@
 
 #include "lipstickkeymap.h"
 
-
 LipstickKeymap::LipstickKeymap(QObject *parent)
     : QObject(parent)
 {
@@ -78,4 +77,3 @@ bool operator!=(const LipstickKeymap &a, const LipstickKeymap &b)
             || a.variant() != b.variant()
             || a.options() != b.options();
 }
-
