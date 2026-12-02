@@ -179,6 +179,10 @@ LipstickCompositor::~LipstickCompositor()
     // are destroyed, so disconnect it.
     disconnect(this, &LipstickCompositor::visibleChanged,
                this, &LipstickCompositor::onVisibleChanged);
+    disconnect(this, &LipstickCompositor::afterRendering,
+               this, &LipstickCompositor::windowSwapped);
+    disconnect(this, &QQuickWindow::afterRendering,
+               this, &LipstickCompositor::readContent);
 
     m_instance = nullptr;
 }

@@ -107,6 +107,7 @@ signals:
 
 private slots:
     void handleTouchCancel();
+    void handleSurfaceDestroyed();
     void killProcess();
     void configure();
 
