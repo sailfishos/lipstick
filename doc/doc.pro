@@ -20,13 +20,13 @@ notification_doc.output        = $${notification_doc.target}
 PRE_TARGETDEPS += $${doc.output} $${notification_doc.output}
 
 # Install rules
-htmldocs.files = html/*
 htmldocs.path = /usr/share/doc/lipstick
 htmldocs.CONFIG += no_check_exist
+htmldocs.extra = cp -r $$PWD/html $(INSTALL_ROOT)/usr/share/doc/lipstick/
 
-notification_htmldocs.files = notifications/html/*
 notification_htmldocs.path = /usr/share/doc/lipstick-notification
 notification_htmldocs.CONFIG += no_check_exist
+notification_htmldocs.extra = cp -r $$PWD/html $(INSTALL_ROOT)/usr/share/doc/lipstick-notification/
 
 INSTALLS += htmldocs notification_htmldocs
 
