@@ -1085,7 +1085,13 @@ QSGNode *WindowPixmapItem::updatePaintNode(QSGNode *oldNode, UpdatePaintNodeData
                                                  s_snapshotProgram->textureLocation,
                                                  texture, snapshotSize);
                 if (!prov->t && copied) {
-                    prov->t = window()->createTextureFromId(prov->fbo->texture(), prov->fbo->size(), 0);
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+                    GLuint texId = prov->fbo->texture();
+                    prov->t = window()->createTextureFromNativeObject(QQuickWindow::NativeObjectTexture,
+                        &texId, 0, prov->fbo->size());
+#else
+                    prov->t = window()->createTextureFromId(prov->fbo->texture(), prov->fbo->size());
+#endif
                     emit prov->textureChanged();
                 }
                 prov->fbo->release();

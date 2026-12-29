@@ -96,8 +96,13 @@ void LipstickPlugin::registerTypes(const char *uri)
     qmlRegisterUncreatableType<ScreenshotResult>("org.nemomobile.lipstick", 0, 1, "ScreenshotResult",
                                                  "This type is initialized by LipstickApi");
 
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    qmlRegisterAnonymousType<LipstickCompositorWindow>("org.nemomobile.lipstick", 1);
+    qmlRegisterAnonymousType<QObjectListModel>("org.nemomobile.lipstick", 1);
+#else
     qmlRegisterType<LipstickCompositorWindow>();
     qmlRegisterType<QObjectListModel>();
+#endif
 
     qmlRegisterRevision<QQuickWindow, 1>("org.nemomobile.lipstick", 0, 1);
 }

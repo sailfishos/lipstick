@@ -54,7 +54,11 @@ struct IntentUrl {
         if (marker < 0 || value.indexOf(QLatin1String("#Intent;"), marker + 1) >= 0) {
             return result;
         }
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+        QStringList tokens = value.mid(marker + 8).split(QLatin1Char(';'), Qt::SkipEmptyParts);
+#else
         QStringList tokens = value.mid(marker + 8).split(QLatin1Char(';'), QString::SkipEmptyParts);
+#endif
         if (tokens.isEmpty() || tokens.takeLast() != QLatin1String("end")) {
             return result;
         }

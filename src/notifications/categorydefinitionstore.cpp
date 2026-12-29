@@ -55,7 +55,12 @@ void CategoryDefinitionStore::updateCategoryDefinitionFileList()
     if (categoryDefinitionsDir.exists()) {
         QStringList filter("*" + QString(FILE_EXTENSION));
 
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+        QStringList list = categoryDefinitionsDir.entryList(filter, QDir::Files);
+        QSet<QString> files(list.begin(), list.end());
+#else
         QSet<QString> files = categoryDefinitionsDir.entryList(filter, QDir::Files).toSet();
+#endif
         QSet<QString> removedFiles = m_categoryDefinitionFiles - files;
 
         foreach (const QString &removedCategory, removedFiles) {

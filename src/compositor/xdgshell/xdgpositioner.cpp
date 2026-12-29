@@ -22,7 +22,7 @@ namespace {
 
 Qt::Edges toEdges(uint32_t anchor)
 {
-    Qt::Edges edges = 0;
+    Qt::Edges edges;
 
     if (anchor == XDG_POSITIONER_ANCHOR_TOP
         || anchor == XDG_POSITIONER_ANCHOR_TOP_LEFT
@@ -53,7 +53,7 @@ Qt::Edges toEdges(uint32_t anchor)
 
 Qt::Edges flipEdges(Qt::Edges edges, Qt::Orientations flip)
 {
-    Qt::Edges transformed = 0;
+    Qt::Edges transformed;
 
     if (flip & Qt::Vertical) {
         if (edges & Qt::TopEdge)
@@ -81,8 +81,6 @@ Qt::Edges flipEdges(Qt::Edges edges, Qt::Orientations flip)
 XdgPositioner::XdgPositioner(XdgShell *mgr, wl_client *client, uint32_t version, uint32_t id)
     : QObject(mgr)
     , QtWaylandServer::xdg_positioner(client, id, version)
-    , m_anchor(0)
-    , m_gravity(0)
     , m_adjustment(XDG_POSITIONER_CONSTRAINT_ADJUSTMENT_NONE)
 {
 }
@@ -106,7 +104,7 @@ QRect XdgPositioner::toRect(const XdgSurface *surface) const
 
     uint32_t adjustment = m_adjustment;
     Qt::Edges anchor, gravity;
-    Qt::Orientations flip = 0;
+    Qt::Orientations flip;
 
     QRect rect;
 

@@ -415,16 +415,33 @@ void LipstickCompositorWindow::wheelEvent(QWheelEvent *event)
 {
     QWaylandSurface *m_surface = surface();
     if (m_surface
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+            && (!m_mouseRegionValid || m_mouseRegion.contains(event->position().toPoint()))
+            && m_surface->inputRegionContains(event->position().toPoint()) && event->source() != Qt::MouseEventSynthesizedByQt) {
+#else
             && (!m_mouseRegionValid || m_mouseRegion.contains(event->pos()))
             && m_surface->inputRegionContains(event->pos()) && event->source() != Qt::MouseEventSynthesizedByQt) {
+#endif
         QWaylandInputDevice *inputDevice = m_surface->compositor()->defaultInputDevice();
         if (inputDevice->mouseFocus() != this) {
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+            inputDevice->setMouseFocus(this, event->position().toPoint(), event->globalPosition().toPoint());
+#else
             inputDevice->setMouseFocus(this, event->pos(), event->globalPos());
+#endif
             if (m_focusOnTouch && inputDevice->keyboardFocus() != m_surface) {
                 takeFocus();
             }
         }
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+        QPoint delta = event->angleDelta();
+        if (delta.y() != 0)
+            inputDevice->sendMouseWheelEvent(Qt::Vertical, delta.y());
+        if (delta.x() != 0)
+            inputDevice->sendMouseWheelEvent(Qt::Horizontal, delta.x());
+#else
         inputDevice->sendMouseWheelEvent(event->orientation(), event->delta());
+#endif
     } else {
         event->ignore();
     }

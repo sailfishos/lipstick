@@ -266,7 +266,11 @@ MRemoteAction LauncherItem::remoteAction(const QStringList &arguments) const
             const QString path = m_desktopEntry->value(QStringLiteral("Desktop Entry/X-Maemo-Object-Path"));
             // similar to libcontentaction / dbus.cpp, assuming we want the fixed parameters first
             const QString fixedArgs = m_desktopEntry->value(QStringLiteral("Desktop Entry/X-Maemo-Fixed-Args"));
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+            QStringList totalArguments = fixedArgs.split(';', Qt::SkipEmptyParts) + arguments;
+#else
             QStringList totalArguments = fixedArgs.split(';', QString::SkipEmptyParts) + arguments;
+#endif
 
             return MRemoteAction(
                         service,

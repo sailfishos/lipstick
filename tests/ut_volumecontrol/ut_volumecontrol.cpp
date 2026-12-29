@@ -129,7 +129,7 @@ void Ut_VolumeControl::testEventFilter()
     QSignalSpy volumeKeyReleasedSpy(volumeControl, SIGNAL(volumeKeyReleased(int)));
 
     // no reaction if resources not acquired
-    QKeyEvent event(QEvent::KeyPress, Qt::Key_VolumeUp, 0, QString(), false);
+    QKeyEvent event(QEvent::KeyPress, Qt::Key_VolumeUp, Qt::NoModifier, QString(), false);
     volumeControl->eventFilter(0, &event);
     QCOMPARE(volumeKeyPressedSpy.count(), pressCount);
     QCOMPARE(volumeKeyReleasedSpy.count(), releaseCount);
@@ -143,22 +143,22 @@ void Ut_VolumeControl::testEventFilter()
     QCOMPARE(volumeKeyReleasedSpy.count(), releaseCount);
 
     // autorepeat doesn't do anything
-    event = QKeyEvent(QEvent::KeyPress, Qt::Key_VolumeUp, 0, QString(), true);
+    event = QKeyEvent(QEvent::KeyPress, Qt::Key_VolumeUp, Qt::NoModifier, QString(), true);
     volumeControl->eventFilter(0, &event);
     QCOMPARE(volumeKeyPressedSpy.count(), pressCount);
     QCOMPARE(volumeKeyReleasedSpy.count(), releaseCount);
 
     // release results in release signal
-    event = QKeyEvent(QEvent::KeyRelease, Qt::Key_VolumeUp, 0, QString(), false);
+    event = QKeyEvent(QEvent::KeyRelease, Qt::Key_VolumeUp, Qt::NoModifier, QString(), false);
     volumeControl->eventFilter(0, &event);
     releaseCount++;
     QCOMPARE(volumeKeyPressedSpy.count(), pressCount);
     QCOMPARE(volumeKeyReleasedSpy.count(), releaseCount);
 
     // other keys don't do anything
-    event = QKeyEvent(QEvent::KeyPress, Qt::Key_Camera, 0, QString(), false);
+    event = QKeyEvent(QEvent::KeyPress, Qt::Key_Camera, Qt::NoModifier, QString(), false);
     volumeControl->eventFilter(0, &event);
-    event = QKeyEvent(QEvent::KeyRelease, Qt::Key_Camera, 0, QString(), false);
+    event = QKeyEvent(QEvent::KeyRelease, Qt::Key_Camera, Qt::NoModifier, QString(), false);
     volumeControl->eventFilter(0, &event);
     QCOMPARE(volumeKeyPressedSpy.count(), pressCount);
     QCOMPARE(volumeKeyReleasedSpy.count(), releaseCount);
