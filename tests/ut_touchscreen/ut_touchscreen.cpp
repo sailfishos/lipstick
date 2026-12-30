@@ -61,7 +61,7 @@ void Ut_TouchScreen::cleanupTestCase()
 void Ut_TouchScreen::testEnabled()
 {
     fakeDisplayOnAndReady();
-    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, 0, 0);
+    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
 
     TouchScreen *touchScreen = HomeApplication::instance()->touchScreen();
     touchScreen->setEnabled(false);
@@ -80,16 +80,16 @@ void Ut_TouchScreen::testTouchBlocking()
     touchScreen->inputPolicyChanged(MCE_INPUT_POLICY_DISABLED);
     QVERIFY(touchScreen->touchBlocked());
 
-    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, 0, 0);
+    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), true);
 
-    event = QMouseEvent(QEvent::MouseMove, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseMove, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), true);
 
-    event = QMouseEvent(QEvent::MouseButtonRelease, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseButtonRelease, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), true);
 
-    event = QMouseEvent(QEvent::MouseButtonDblClick, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseButtonDblClick, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), true);
 
     QTouchEvent touch(QEvent::TouchBegin);
@@ -112,10 +112,10 @@ void Ut_TouchScreen::testTouchBlocking()
     touchBlockingSpy.wait();
     QVERIFY(!touchScreen->touchBlocked());
 
-    event = QMouseEvent(QEvent::MouseButtonRelease, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseButtonRelease, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), true);
 
-    event = QMouseEvent(QEvent::MouseButtonDblClick, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseButtonDblClick, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), true);
 
     touch = QTouchEvent(QEvent::TouchUpdate);
@@ -134,13 +134,13 @@ void Ut_TouchScreen::testTouchBlocking()
     touch = QTouchEvent(QEvent::TouchEnd);
     QCOMPARE(touchScreen->eventFilter(0, &touch), false);
 
-    event = QMouseEvent(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), false);
 
-    event = QMouseEvent(QEvent::MouseMove, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseMove, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), false);
 
-    event = QMouseEvent(QEvent::MouseButtonRelease, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseButtonRelease, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), false);
 
     // MouseButtonPress stops event eater
@@ -154,7 +154,7 @@ void Ut_TouchScreen::testTouchBlocking()
     touch = QTouchEvent(QEvent::TouchUpdate);
     QCOMPARE(touchScreen->eventFilter(0, &touch), true);
 
-    event = QMouseEvent(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), false);
 
     touch = QTouchEvent(QEvent::TouchUpdate);
@@ -171,7 +171,7 @@ void Ut_TouchScreen::testTouchBlocking()
     touch = QTouchEvent(QEvent::TouchUpdate);
     QCOMPARE(touchScreen->eventFilter(0, &touch), true);
 
-    event = QMouseEvent(QEvent::MouseMove, QPointF(), Qt::NoButton, 0, 0);
+    event = QMouseEvent(QEvent::MouseMove, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     QCOMPARE(touchScreen->eventFilter(0, &event), false);
 
     touch = QTouchEvent(QEvent::TouchUpdate);

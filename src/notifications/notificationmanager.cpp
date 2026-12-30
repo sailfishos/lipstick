@@ -634,7 +634,11 @@ void NotificationManager::handleCloseNotification(int clientPid, uint id, Notifi
 
 void NotificationManager::closeNotifications(const QList<uint> &ids, NotificationClosedReason closeReason)
 {
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    QSet<uint> uniqueIds(ids.begin(), ids.end());
+#else
     QSet<uint> uniqueIds = QSet<uint>::fromList(ids);
+#endif
     QList<uint> removedIds;
 
     foreach (uint id, uniqueIds) {
@@ -1488,7 +1492,11 @@ void NotificationManager::expire()
 void NotificationManager::reportModifications()
 {
     if (!m_modifiedIds.isEmpty()) {
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+        emit notificationsModified(QList(m_modifiedIds.begin(), m_modifiedIds.end()));
+#else
         emit notificationsModified(m_modifiedIds.toList());
+#endif
         m_modifiedIds.clear();
     }
 }

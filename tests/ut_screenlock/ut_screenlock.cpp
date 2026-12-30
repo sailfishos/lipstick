@@ -90,7 +90,7 @@ void Ut_ScreenLock::testToggleScreenLockUI()
 void Ut_ScreenLock::testToggleEventEater()
 {
     fakeDisplayOnAndReady();
-    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, 0, 0);
+    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
 
     // Make sure the screen locking signals are sent and the eater UI is shown/hidden
     screenLock->setEventEaterEnabled(true);
@@ -174,7 +174,7 @@ void Ut_ScreenLock::testTkLockOpen()
     }
 
     if (eventEaterWindowVisibilityModified) {
-        QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, 0, 0);
+        QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
         TouchScreen *touchScreen = HomeApplication::instance()->touchScreen();
         QCOMPARE(touchScreen->eventFilter(0, &event), eventEaterWindowVisible);
     }
@@ -197,7 +197,7 @@ void Ut_ScreenLock::testTkLockClose()
     QCOMPARE(spy.last().at(0).toBool(), false);
 
     // Events should still be eaten
-    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, 0, 0);
+    QMouseEvent event(QEvent::MouseButtonPress, QPointF(), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
     TouchScreen *touchScreen = HomeApplication::instance()->touchScreen();
     QCOMPARE(touchScreen->eventFilter(0, &event), true);
 }
